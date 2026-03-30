@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white">
+          <h4 class="mb-0">Post Blood Request</h4>
+        </div>
+        <div class="card-body p-4">
+          <form action="/requests" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Patient Name</label>
+                <input type="text" name="patientName" class="form-control" required>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Blood Group</label>
+                <select name="bloodGroup" class="form-select" required>
+                  <option value="">Select</option>
+                  <% ['A+','A-','B+','B-','O+','O-','AB+','AB-'].forEach(bg => { %>
+                    <option value="<%= bg %>"><%= bg %></option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Units Needed</label>
+                <input type="number" name="unitsNeeded" class="form-control" min="1" required>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Hospital</label>
+                <select name="hospital" class="form-select" required>
+                  <option value="">Select Hospital</option>
+                  <% hospitals.forEach(h => { %>
+                    <option value="<%= h._id %>"><%= h.name %> (<%= h.city %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">City</label>
+                <input type="text" name="city" class="form-control" required>
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Urgency Level</label>
+                <select name="urgency" class="form-select" required>
+                  <option value="normal">Normal</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Contact Phone</label>
+                <input type="text" name="contactPhone" class="form-control" required>
+              </div>
+              
+              <div class="col-12 mb-3">
+                <label class="form-label">Additional Notes</label>
+                <textarea name="note" class="form-control" rows="3" maxlength="500"></textarea>
+              </div>
+              
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-danger px-4">Post Request</button>
+                <a href="/requests" class="btn btn-secondary ms-2">Cancel</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

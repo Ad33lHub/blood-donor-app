@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="hero-section text-white bg-danger py-5 mb-5 text-center" style="min-height: 60vh; display:flex; flex-direction:column; justify-content:center;">
+  <div class="container">
+    <h1 class="display-3 fw-bold mb-4">Find Blood Donors. Save Lives.</h1>
+    <p class="lead mb-5">Connect with blood donors near you or register to become a donor yourself.</p>
+    
+    <div class="card mx-auto shadow-lg" style="max-width: 600px;">
+      <div class="card-body">
+        <form action="/donors" method="GET" class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <select name="bloodGroup" class="form-select">
+              <option value="">Blood Group</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="col-md-5">
+            <input type="text" name="city" class="form-control" placeholder="City">
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-danger w-100">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <div class="row g-4 text-center mb-5">
+    <div class="col-md-4">
+      <div class="card card-stat border-0 shadow-sm h-100 py-3">
+        <h2 class="text-danger fw-bold"><%= donorCount %></h2>
+        <p class="text-muted mb-0">Total Donors</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-stat border-0 shadow-sm h-100 py-3">
+        <h2 class="text-danger fw-bold"><%= requestCount %></h2>
+        <p class="text-muted mb-0">Open Requests</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-stat border-0 shadow-sm h-100 py-3">
+        <h2 class="text-danger fw-bold"><%= cityCount %></h2>
+        <p class="text-muted mb-0">Cities Covered</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <a href="/register" class="btn btn-danger btn-lg me-3">Register as Donor</a>
+    <a href="/requests/new" class="btn btn-outline-danger btn-lg">Post Blood Request</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

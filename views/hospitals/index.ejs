@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Participating Hospitals</h2>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Hospital Name</th>
+            <th>City</th>
+            <th>Address</th>
+            <th>Contact Phone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if(hospitals && hospitals.length > 0) { %>
+            <% hospitals.forEach(h => { %>
+              <tr>
+                <td class="fw-bold"><%= h.name %></td>
+                <td><%= h.city %></td>
+                <td><%= h.address %></td>
+                <td><a href="tel:<%= h.phone %>"><%= h.phone || 'N/A' %></a></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="4" class="text-center py-4">No hospitals registered yet.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

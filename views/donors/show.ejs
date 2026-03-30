@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0 fw-bold"><%= donor.name %></h2>
+            <span class="badge badge-blood fs-4 px-3 py-2"><%= donor.bloodGroup %></span>
+          </div>
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Status:</strong> 
+                <% if(donor.isAvailable) { %>
+                  <span class="badge bg-success">Available for Donation</span>
+                <% } else { %>
+                  <span class="badge bg-danger">Not Available</span>
+                <% } %>
+              </p>
+              <p class="mb-2"><strong>Age:</strong> <%= donor.age %> years</p>
+              <p class="mb-2"><strong>City:</strong> <%= donor.city %></p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Phone:</strong> <a href="tel:<%= donor.phone %>"><%= donor.phone %></a></p>
+              <p class="mb-2"><strong>Email:</strong> <%= donor.email || 'N/A' %></p>
+              <p class="mb-2"><strong>Preferred Hospital:</strong> <%= donor.hospital ? donor.hospital.name : 'Any' %></p>
+            </div>
+          </div>
+
+          <hr>
+          
+          <div class="d-flex justify-content-between mt-4">
+            <a href="/donors" class="btn btn-outline-secondary"><i class="fas fa-arrow-left"></i> Back to Donors</a>
+            
+            <% if(locals.user && (donor.registeredBy && donor.registeredBy._id.equals(user._id) || user.role === 'admin')) { %>
+              <div>
+                <a href="/donors/<%= donor._id %>/edit" class="btn btn-warning text-white"><i class="fas fa-edit"></i> Edit</a>
+                <form action="/donors/<%= donor._id %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Are you sure?')">
+                  <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</button>
+                </form>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

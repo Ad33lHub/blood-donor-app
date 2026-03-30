@@ -1,0 +1,61 @@
+:root {
+  --primary-font: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--primary-font);
+  background-color: #f8f9fa;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #dc3545 0%, #b02a37 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://www.transparenttextures.com/patterns/cubes.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.badge-blood {
+  font-size: 0.85rem;
+  border-radius: 20px;
+  padding: 0.4em 0.8em;
+  font-weight: 700;
+  color: white;
+}
+
+.card-stat {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+}
+
+.card-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+}
+
+.urgency-critical { color: #dc3545; font-weight: bold; }
+.urgency-urgent { color: #fd7e14; font-weight: bold; }
+.urgency-normal { color: #0d6efd; }
+
+.table-hover tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 3rem 1rem;
+    min-height: auto;
+  }
+}

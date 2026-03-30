@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0 fw-bold">Request for <%= request.patientName %></h2>
+            <span class="badge badge-blood fs-4 px-3 py-2"><%= request.bloodGroup %></span>
+          </div>
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Status:</strong> 
+                <span class="badge <%= request.status === 'open' ? 'bg-success' : request.status === 'fulfilled' ? 'bg-secondary' : 'bg-danger' %> fs-6"><%= request.status.toUpperCase() %></span>
+              </p>
+              <p class="mb-2"><strong>Urgency:</strong> <span class="urgency-<%= request.urgency %> fs-6"><%= request.urgency.toUpperCase() %></span></p>
+              <p class="mb-2"><strong>Units Needed:</strong> <%= request.unitsNeeded %></p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Hospital:</strong> <%= request.hospital ? request.hospital.name : 'N/A' %></p>
+              <p class="mb-2"><strong>City:</strong> <%= request.city %></p>
+              <p class="mb-2"><strong>Contact:</strong> <a href="tel:<%= request.contactPhone %>"><%= request.contactPhone %></a></p>
+            </div>
+            <% if(request.note) { %>
+              <div class="col-12 mt-3">
+                <div class="alert alert-light border">
+                  <strong>Notes:</strong><br><%= request.note %>
+                </div>
+              </div>
+            <% } %>
+          </div>
+
+          <hr>
+          
+          <div class="d-flex justify-content-between mt-4">
+            <a href="/requests" class="btn btn-outline-secondary"><i class="fas fa-arrow-left"></i> Back to Requests</a>
+            
+            <% if(locals.user && (request.postedBy && request.postedBy._id.equals(user._id) || user.role === 'admin')) { %>
+              <div class="d-flex gap-2">
+                <form action="/requests/<%= request._id %>?_method=PUT" method="POST" class="d-flex gap-2">
+                  <select name="status" class="form-select" style="width: 130px;">
+                    <option value="open" <%= request.status === 'open' ? 'selected' : '' %>>Open</option>
+                    <option value="fulfilled" <%= request.status === 'fulfilled' ? 'selected' : '' %>>Fulfilled</option>
+                    <option value="cancelled" <%= request.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+                <form action="/requests/<%= request._id %>/delete" method="POST" onsubmit="return confirm('Delete this request?')">
+                  <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                </form>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Matching Donors (<%= request.city %>)</h5>
+        </div>
+        <div class="card-body">
+          <% if(matchingDonors && matchingDonors.length > 0) { %>
+            <div class="list-group list-group-flush">
+              <% matchingDonors.forEach(donor => { %>
+                <a href="/donors/<%= donor._id %>" class="list-group-item list-group-item-action">
+                  <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1"><%= donor.name %></h6>
+                    <small class="text-success">Available</small>
+                  </div>
+                  <p class="mb-1 small"><i class="fas fa-phone"></i> <%= donor.phone %></p>
+                </a>
+              <% }) %>
+            </div>
+            <div class="mt-3 text-center">
+              <a href="/donors?bloodGroup=<%= encodeURIComponent(request.bloodGroup) %>&city=<%= encodeURIComponent(request.city) %>" class="small text-decoration-none">View all matches</a>
+            </div>
+          <% } else { %>
+            <p class="text-muted text-center my-4">No available donors found matching this blood group in <%= request.city %>.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

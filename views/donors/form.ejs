@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white">
+          <h4 class="mb-0"><%= donor._id ? 'Edit Donor' : 'Add New Donor' %></h4>
+        </div>
+        <div class="card-body p-4">
+          <form action="/donors<%= donor._id ? '/' + donor._id + '?_method=PUT' : '' %>" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" value="<%= donor.name || '' %>" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Blood Group</label>
+                <select name="bloodGroup" class="form-select" required>
+                  <option value="">Select Group</option>
+                  <% ['A+','A-','B+','B-','O+','O-','AB+','AB-'].forEach(bg => { %>
+                    <option value="<%= bg %>" <%= donor.bloodGroup === bg ? 'selected' : '' %>><%= bg %></option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Age</label>
+                <input type="number" name="age" class="form-control" min="18" max="65" value="<%= donor.age || '' %>" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">City</label>
+                <input type="text" name="city" class="form-control" value="<%= donor.city || '' %>" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" value="<%= donor.phone || '' %>" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email (Optional)</label>
+                <input type="email" name="email" class="form-control" value="<%= donor.email || '' %>">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Preferred Hospital</label>
+                <select name="hospital" class="form-select">
+                  <option value="">Any Hospital</option>
+                  <% hospitals.forEach(h => { %>
+                    <option value="<%= h._id %>" <%= (donor.hospital && donor.hospital._id ? donor.hospital._id.toString() : donor.hospital) == h._id.toString() ? 'selected' : '' %>><%= h.name %> (<%= h.city %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="col-12 mb-3">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" name="isAvailable" id="isAvailable" <%= donor.isAvailable !== false ? 'checked' : '' %>>
+                  <label class="form-check-label" for="isAvailable">Currently Available to Donate</label>
+                </div>
+              </div>
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-danger px-4">Save Donor</button>
+                <a href="/donors" class="btn btn-secondary ms-2">Cancel</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
