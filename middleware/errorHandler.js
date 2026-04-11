@@ -29,9 +29,16 @@ const errorHandler = (err, req, res, next) => {
     error.statusCode = 401;
   }
 
-  res.status(error.statusCode || 500).json({
-    success: false,
-    message: error.message || 'Server Error'
+  if (req.originalUrl.startsWith('/api')) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.message || 'Server Error'
+    });
+  }
+
+  res.status(error.statusCode || 500).render('error', {
+    message: error.message || 'Server Error',
+    error: process.env.NODE_ENV === 'development' ? err : { status: error.statusCode }
   });
 };
 

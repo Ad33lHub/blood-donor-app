@@ -10,6 +10,11 @@ const handleValidationErrors = (req, res, errors) => {
   return res.redirect('back');
 };
 
+/**
+ * @desc    Get all donors with search and pagination
+ * @route   GET /api/donors
+ * @access  Public
+ */
 exports.getAllDonors = async (req, res, next) => {
   try {
     let { bloodGroup, city, isAvailable, page = 1, limit = 10 } = req.query;
@@ -38,6 +43,11 @@ exports.getAllDonors = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Get single donor
+ * @route   GET /api/donors/:id
+ * @access  Public
+ */
 exports.getDonor = async (req, res, next) => {
   try {
     const donor = await Donor.findById(req.params.id)
@@ -52,6 +62,11 @@ exports.getDonor = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Create new donor
+ * @route   POST /api/donors
+ * @access  Private
+ */
 exports.createDonor = async (req, res, next) => {
   try {
     const errors = validationResult(req);
@@ -73,6 +88,11 @@ exports.createDonor = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Update donor
+ * @route   PUT /api/donors/:id
+ * @access  Private
+ */
 exports.updateDonor = async (req, res, next) => {
   try {
     let donor = await Donor.findById(req.params.id);
@@ -107,6 +127,11 @@ exports.updateDonor = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Delete donor
+ * @route   DELETE /api/donors/:id
+ * @access  Private
+ */
 exports.deleteDonor = async (req, res, next) => {
   try {
     const donor = await Donor.findById(req.params.id);
@@ -132,8 +157,12 @@ exports.deleteDonor = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Search donors (API only)
+ * @route   GET /api/donors/search
+ * @access  Public
+ */
 exports.searchDonors = async (req, res, next) => {
-  // logic unchanged since it's just for api primarily
   try {
     let { bloodGroup, city, page = 1, limit = 10 } = req.query;
     page = parseInt(page);

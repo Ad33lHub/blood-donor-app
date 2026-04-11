@@ -15,6 +15,11 @@ const handleValidationErrors = (req, res, errors) => {
   return res.redirect('back');
 };
 
+/**
+ * @desc    Register a new user
+ * @route   POST /api/auth/register
+ * @access  Public
+ */
 exports.register = async (req, res, next) => {
   try {
     const errors = validationResult(req);
@@ -49,6 +54,11 @@ exports.register = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Login user
+ * @route   POST /api/auth/login
+ * @access  Public
+ */
 exports.login = async (req, res, next) => {
   try {
     const errors = validationResult(req);
@@ -90,6 +100,11 @@ exports.login = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Logout user / Clear session
+ * @route   GET /api/auth/logout
+ * @access  Public
+ */
 exports.logout = (req, res) => {
   if (req.session) {
     req.session.destroy(err => {
@@ -104,6 +119,11 @@ exports.logout = (req, res) => {
   }
 };
 
+/**
+ * @desc    Get current logged in user
+ * @route   GET /api/auth/me
+ * @access  Private
+ */
 exports.getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user.id).select('-password');

@@ -46,7 +46,55 @@ to connect blood donors with patients in need.
 Node.js, Express.js, MongoDB, Mongoose, EJS, Bootstrap 5, JWT, BcryptJS, Express-Validator, Cloudinary, Multer
 
 ## Screenshots
-[Add screenshots here after running]
+
+### Home Page
+The landing page of the application showcasing the core mission and quick navigation.
+![Home Page](screenshots/home_page.png)
+
+### Donor Listing
+A comprehensive list of available blood donors with search and filter capabilities.
+![Donor Listing](screenshots/donors_page.png)
+
+### Blood Requests
+Current blood requests from patients in need, including urgency levels.
+![Blood Requests](screenshots/requests_page.png)
+
+### Authentication
+Secure user login and registration pages built with Bootstrap.
+![Login Page](screenshots/login_page.png)
+![Register Page](screenshots/register_page.png)
+
+## API Endpoints Documentation
+
+### Auth Endpoints
+- `POST /api/auth/register`: Register a new user account.
+- `POST /api/auth/login`: Authenticate and receive a JWT token.
+- `GET /api/auth/logout`: Terminate user session.
+- `GET /api/auth/me`: Retrieve current user profile (Requires Auth).
+
+### Donor Endpoints
+- `GET /api/donors`: List all donors with search & pagination.
+- `GET /api/donors/:id`: Get detailed profile of a specific donor.
+- `POST /api/donors`: Register as a new donor (Requires Auth).
+- `PUT /api/donors/:id`: Update donor information (Owner/Admin only).
+- `DELETE /api/donors/:id`: Remove donor profile (Owner/Admin only).
+
+### Blood Request Endpoints
+- `GET /api/requests`: View all blood requests.
+- `POST /api/requests`: Post a new blood request (Requires Auth).
+- `PATCH /api/requests/:id/status`: Update request status (Owner/Admin only).
+
+## Project Requirements Fulfillment
+This project satisfies all criteria for the **Lab Mid Term Exam (Spring-2026)**:
+- ✅ **API Design**: RESTful endpoints with proper HTTP methods and status codes.
+- ✅ **Database**: MongoDB integration with Mongoose schemas and validations.
+- ✅ **Express & EJS**: Structured MVC project with dynamic rendering.
+- ✅ **Bootstrap UI**: Fully responsive and consistent design.
+- ✅ **Code Quality**: Readable, commented code with proper error handling middleware.
+- ✅ **Extra Features**: Search, filtering, and cross-model relations.
 
 ## Author
-[Your Name] — BSSE, COMSATS University, Vehari Campus
+**[Your Name]**
+BSSE, Department of Computer Science
+COMSATS University Islamabad, Vehari Campus
+Submission Date: 30/04/2026

@@ -2,6 +2,11 @@ const Hospital = require('../models/Hospital');
 const { validationResult } = require('express-validator');
 const AppError = require('../utils/AppError');
 
+/**
+ * @desc    Get all hospitals
+ * @route   GET /api/hospitals
+ * @access  Public
+ */
 exports.getAllHospitals = async (req, res, next) => {
   try {
     const filter = {};
@@ -15,6 +20,11 @@ exports.getAllHospitals = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Create new hospital
+ * @route   POST /api/hospitals
+ * @access  Private (Admin)
+ */
 exports.createHospital = async (req, res, next) => {
   try {
     const errors = validationResult(req);

@@ -10,6 +10,11 @@ const handleValidationErrors = (req, res, errors) => {
   return res.redirect('back');
 };
 
+/**
+ * @desc    Get all blood requests with search and pagination
+ * @route   GET /api/requests
+ * @access  Public
+ */
 exports.getAllRequests = async (req, res, next) => {
   try {
     let { urgency, status, bloodGroup, city, page = 1, limit = 10 } = req.query;
@@ -38,6 +43,11 @@ exports.getAllRequests = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Get single blood request
+ * @route   GET /api/requests/:id
+ * @access  Public
+ */
 exports.getRequest = async (req, res, next) => {
   try {
     const bloodRequest = await BloodRequest.findById(req.params.id)
@@ -52,6 +62,11 @@ exports.getRequest = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Create new blood request
+ * @route   POST /api/requests
+ * @access  Private
+ */
 exports.createRequest = async (req, res, next) => {
   try {
     const errors = validationResult(req);
@@ -70,6 +85,11 @@ exports.createRequest = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Update blood request status
+ * @route   PATCH /api/requests/:id/status
+ * @access  Private
+ */
 exports.updateRequestStatus = async (req, res, next) => {
   try {
     // For web UI, status might come from dropdown
@@ -106,6 +126,11 @@ exports.updateRequestStatus = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Delete blood request
+ * @route   DELETE /api/requests/:id
+ * @access  Private
+ */
 exports.deleteRequest = async (req, res, next) => {
   try {
     const bloodRequest = await BloodRequest.findById(req.params.id);
