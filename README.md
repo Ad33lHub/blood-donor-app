@@ -1,15 +1,12 @@
 # Blood Donor Finder System
-
+## video link
+https://drive.google.com/file/d/1FbYCU6Rl-pkNybExDEtyFbwFI_xGdsc-/view?usp=sharing
 ## Description
 A full-stack web app built with Node.js, Express, MongoDB, EJS & Bootstrap
 to connect blood donors with patients in need.
 
 ## Setup Instructions
-1. Clone the repo
-2. npm install
-3. Copy .env.example to .env and fill values
-4. node scripts/seed.js  (optional)
-5. npm start
+1. npm start
 
 ## API Endpoints
 | Method | Endpoint | Description | Auth |
@@ -94,7 +91,7 @@ This project satisfies all criteria for the **Lab Mid Term Exam (Spring-2026)**:
 - ✅ **Extra Features**: Search, filtering, and cross-model relations.
 
 ## Author
-**[Your Name]**
+**Muhammad Adeel**
 BSSE, Department of Computer Science
 COMSATS University Islamabad, Vehari Campus
-Submission Date: 30/04/2026
+Submission Date: 11/04/2026
